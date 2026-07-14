@@ -1,5 +1,7 @@
 # Fact-Checking System
 
+![Pipeline Architecture](docs/pipeline.pdf)
+
 This repository provides an automated fact-checking system designed to evaluate complex, multi-hop claims against structured information (text and tables) using a neuro-symbolic approach.
 
 ## What It Does
@@ -32,13 +34,13 @@ Sequentially appends evaluation results to output files while automatically:
 1. **Preprocess the Data**:
    Ensure you have the FEVEROUS dataset and database in the `data/feverous/` directory. Run the preprocessor to resolve and flatten the evidence text from the SQLite database:
    ```bash
-   python preprocess.py
+   python scripts/preprocess.py
    ```
    This reads from `data/feverous/feverous_train_challenges.jsonl` and outputs to `data/feverous/preprocessed/train_p.jsonl`.
 
 2. **Run the Inference Pipeline**:
-   Open `inference.ipynb` in your preferred Jupyter environment (e.g., VS Code, Jupyter Lab, or Google Colab). Run the cells sequentially to:
+   Open `notebooks/inference.ipynb` in your preferred Jupyter environment (e.g., VS Code, Jupyter Lab, or Google Colab). Run the cells sequentially to:
    - Load the preprocessed data.
    - Initialize the LLM (e.g., Gemma 4).
-   - Use the `Z3ProgramGenerator` (from `smt_generator.py`) to convert claims into SMT-LIB 2.0 programs.
-   - Execute the logic programs using the Z3 solver for 3-way verification (SUPPORTS, REFUTES, NOT ENOUGH INFO).
+   - Use the `Z3ProgramGenerator` (from `src/factcheck/smt_generator.py`) to convert claims into SMT-LIB 2.0 programs.
+   - Execute the logic programs using the Z3 solver for 3-way verification (SUPPORTS, REFUTES, NOT ENOUGH INFO).
