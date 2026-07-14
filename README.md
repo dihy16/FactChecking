@@ -1,6 +1,6 @@
 # Fact-Checking System
 
-![Pipeline Architecture](docs/pipeline.pdf)
+![Pipeline Architecture](assets/pipeline.png)
 
 This repository provides an automated fact-checking system designed to evaluate complex, multi-hop claims against structured information (text and tables) using a neuro-symbolic approach.
 
